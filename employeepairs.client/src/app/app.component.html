@@ -1,0 +1,39 @@
+<h1 id="tableLabel">Pair Employees</h1>
+
+<p> Find the pair of employees who have worked together on common projects for the longest period of time.</p>
+
+<p *ngIf="!employeepairs"><em>Loading .NET API - please refresh in few seconds...</em></p>
+
+<!-- Ask user to upload file-->
+<div class="upload-container">
+  <input type="file" #fileInput accept=".csv, text/csv" (change)="onFileSelected($event)" style="display: none">
+
+  <button type="button" (click)="fileInput.click()">Upload CSV File</button>
+</div>
+
+<!-- Display results in a table -->
+  <div *ngIf="employeepairs">
+    <table>
+      <thead>
+        <tr>
+          <th>EmployeeID 1</th>
+          <th>EmployeeID 2</th>
+          <th>ProjectID</th>
+          <th>DaysWorked</th>
+          <th>Longest Period Together</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employeepair of employeepairs" [ngClass]="employeepair.longestTogether ? 'text-longest' : 'text-regular'">
+          <td>{{ employeepair.employeeID1 }}</td>
+          <td>{{ employeepair.employeeID2 }}</td>
+          <td>{{ employeepair.projectID }}</td>
+          <td>{{ employeepair.daysWorked }}</td>
+          <td>{{ employeepair.longestTogether ? 'Yes' : '' }}</td>        
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="errorMessage">
+    <p>{{errorMessage}}</p>
+  </div>

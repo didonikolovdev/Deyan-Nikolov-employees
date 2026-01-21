@@ -1,0 +1,30 @@
+:host {
+    max-width: 1280px;
+    padding: 2rem;
+    text-align: center;
+}
+
+th, td {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+table {
+    margin: 0 auto;
+    border: 1px solid black;
+}
+
+.upload-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.text-longest {
+  font-weight: bold;
+  background-color: yellow;
+}
+
+.text-regular {
+  color: black;
+}
